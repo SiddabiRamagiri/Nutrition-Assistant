@@ -91,3 +91,40 @@ export const getUserProfile = async (req, res) => {
         res.status(500).json({ message: 'Server error', error: error.message });
     }
 };
+
+// @desc    Update user profile
+// @route   PUT /api/users/profile
+// @access  Private
+export const updateUserProfile = async (req, res) => {
+    try {
+        const user = await User.findById(req.user.id);
+
+        if (user) {
+            user.name = req.body.name || user.name;
+            user.weight = req.body.weight !== undefined ? Number(req.body.weight) : user.weight;
+            user.height = req.body.height !== undefined ? Number(req.body.height) : user.height;
+            user.gender = req.body.gender || user.gender;
+            user.activityLevel = req.body.activityLevel || user.activityLevel;
+
+            if (req.body.password) {
+                const salt = await bcrypt.genSalt(10);
+                user.password = await bcrypt.hash(req.body.password, salt);
+            }
+
+            const updatedUser = await user.save();
+            res.json({
+                _id: updatedUser._id,
+                name: updatedUser.name,
+                email: updatedUser.email,
+                weight: updatedUser.weight,
+                height: updatedUser.height,
+                gender: updatedUser.gender,
+                activityLevel: updatedUser.activityLevel
+            });
+        } else {
+            res.status(404).json({ message: 'User not found' });
+        }
+    } catch (error) {
+        res.status(500).json({ message: 'Server error', error: error.message });
+    }
+};
