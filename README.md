@@ -10,7 +10,7 @@ A MERN stack application designed to help users track their daily meals, calcula
 * **Macro Calculation:** Automatically calculate total nutrition facts consumed per meal to track progress.
 
 ## Roles and Responsibilities
-* **Kavya Ulleru:**Team Lead
+* **Kavya Ulleru:** Team Lead
 * **Ramagiri Siddabi:** Frontend Developer
 * **Rohini Pullalacheruvu:** Backend Developer  
 * **Shaik Ayesha:** Database Management
